@@ -70,6 +70,5 @@ for i in range(len(trees)):
             total_rotations += 1
         if (r1 + dc, c1 - dr) in trees_set and (r2 + dc, c2 - dr) in trees_set:
             total_rotations += 1
-
-squares = total_rotations // 4
+squares = total_rotations // 8
 print("squares:", squares)
