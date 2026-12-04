@@ -1,4 +1,4 @@
-print("Ievadi barcodus")
+print("Ievadi barcodus:")
 barcodes = []
 while True:
   barcode_line = input()
@@ -41,7 +41,31 @@ for b in barcodes:
   kopuma += min_len
 print("Kopuma:", kopuma)
 
-barcode_full = ""
-for m in barcodes:
-  barcode_full += m
-print(barcode_full)
+print("Ievadi barcodus")
+barcodes = []
+while True:
+  barcode_line = input()
+  if not barcode_line:
+    break
+  barcodes.append(barcode_line.strip())
+
+barcode_full = "".join(barcodes)
+print("Garums:", len(barcode_full))
+
+n = len(barcode_full)
+min_instrukcijas = n
+
+for k in range(1, n + 1):
+  der = True
+  for offset in range(k):
+    zinamie = [
+        barcode_full[i] for i in range(offset, n, k) if barcode_full[i] != "?"
+    ]
+    if len(set(zinamie)) > 1:
+      der = False
+      break
+  if der:
+    min_instrukcijas = k
+    break
+
+print("Minimālais instrukciju skaits:", min_instrukcijas)
